@@ -49,6 +49,21 @@ if ! $NPM whoami >/dev/null 2>&1; then
   exit 1
 fi
 
+# npm asks for 2FA on trust operations, and only an interactive call can show its
+# browser prompt, where "skip two-factor authentication for the next 5 minutes" lets
+# the captured calls below through. So list the first package interactively first.
+if [ -n "$replace" ]; then
+  echo "npm may ask you to confirm with 2FA; tick \"skip for the next 5 minutes\"."
+  if ! $NPM trust list "${packages[0]}"; then
+    echo "Could not list ${packages[0]}'s publishers; fix that first." >&2
+    exit 1
+  fi
+  echo
+fi
+
+errors=$(mktemp)
+trap 'rm -f "$errors"' EXIT
+
 failed=()
 for name in "${packages[@]}"; do
   # npm can only attach a publisher to a package that exists.
@@ -59,8 +74,9 @@ for name in "${packages[@]}"; do
   fi
   if [ -n "$replace" ]; then
     # The ids of GitHub publishers that name a repository other than $REPO.
-    if ! listing=$($NPM trust list "$name" --json 2>/dev/null); then
-      echo "fail  $name: could not list its publishers"
+    if ! listing=$($NPM trust list "$name" --json 2>"$errors"); then
+      echo "fail  $name: could not list its publishers:"
+      sed 's/^/        /' "$errors" | tail -5
       failed+=("$name")
       continue
     fi
