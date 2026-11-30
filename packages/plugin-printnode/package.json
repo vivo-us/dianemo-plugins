@@ -1,6 +1,6 @@
 {
   "name": "@dianemo/plugin-printnode",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "PrintNode plugin — remote print job dispatch",
   "type": "module",
   "main": "./dist/index.js",

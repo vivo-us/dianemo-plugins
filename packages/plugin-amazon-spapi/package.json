@@ -1,6 +1,6 @@
 {
   "name": "@dianemo/plugin-amazon-spapi",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Amazon Selling Partner API plugin — multi-region, multi-marketplace, with per-region rate limits",
   "type": "module",
   "main": "./dist/index.js",

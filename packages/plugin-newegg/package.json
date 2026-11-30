@@ -1,6 +1,6 @@
 {
   "name": "@dianemo/plugin-newegg",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Newegg plugin — Newegg and Newegg Business marketplaces",
   "type": "module",
   "main": "./dist/index.js",

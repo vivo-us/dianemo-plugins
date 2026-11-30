@@ -1,6 +1,6 @@
 {
   "name": "@dianemo/plugin-usps",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "USPS plugin — labels, prices, tracking, pickups, addresses, subscriptions and payment-token caching",
   "type": "module",
   "main": "./dist/index.js",
