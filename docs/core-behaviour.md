@@ -25,7 +25,7 @@ const refreshConfig = baseConfig.requestInterceptor
 single request leaves the process.
 
 Core 2.1.1 copies with `deepCloneWithFunctions` instead, and the interceptor runs
-([dianemo#11](https://github.com/dianemo/dianemo/pull/11)). It is still handed a
+([dianemo#11](https://github.com/vivo-us/dianemo/pull/11)). It is still handed a
 copy, deliberately — the config is shared by every grant on the client, and an
 interceptor writing into `config.data` would corrupt the `{{…}}` placeholders for
 all of them.
