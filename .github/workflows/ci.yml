@@ -8,6 +8,9 @@ on:
   # with the built-in token — starts no workflows of its own.
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
