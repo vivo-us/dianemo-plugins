@@ -1,6 +1,6 @@
 {
   "name": "@dianemo/plugin-fedex",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "description": "FedEx plugin — shipping, rates, tracking, pickups, address validation, trade documents and customs",
   "type": "module",
   "main": "./dist/index.js",
