@@ -18,9 +18,9 @@
 # package opens npm's 2FA page: tick "skip two-factor authentication for the
 # next 5 minutes" there and the rest go through unprompted.
 #
-# Safe to run again. npm allows one publisher per package and refuses a
-# second, so without --replace a package that already has one is reported and
-# left as it is.
+# Safe to run again. npm accepts more than one publisher per package, so
+# without --replace a package that already has one may end up with two; with
+# --replace, one that already trusts $REPO is left as it is.
 set -uo pipefail
 
 REPO="vivo-us/dianemo-plugins"
@@ -73,35 +73,53 @@ for name in "${packages[@]}"; do
     continue
   fi
   if [ -n "$replace" ]; then
-    # The ids of GitHub publishers that name a repository other than $REPO.
     if ! listing=$($NPM trust list "$name" --json 2>"$errors"); then
-      echo "fail  $name: could not list its publishers:"
-      sed 's/^/        /' "$errors" | tail -5
-      failed+=("$name")
-      continue
+      # Usually the 5-minute 2FA skip ran out: confirm again interactively, then retry.
+      echo "npm wants 2FA again for $name; tick \"skip for the next 5 minutes\"."
+      if ! $NPM trust list "$name" >/dev/null \
+        || ! listing=$($NPM trust list "$name" --json 2>"$errors"); then
+        echo "fail  $name: could not list its publishers:"
+        sed 's/^/        /' "$errors" | tail -5
+        failed+=("$name")
+        continue
+      fi
     fi
-    if ! stale=$(REPO="$REPO" node -e '
+    # npm prints one JSON object per publisher (not an array), or a "No trust
+    # configurations" line when there are none. Prints "have" if one already names
+    # $REPO, then the ids of GitHub publishers that name another repository.
+    if ! found=$(REPO="$REPO" node -e '
       const want = process.env.REPO.toLowerCase();
-      const data = JSON.parse(require("fs").readFileSync(0, "utf8"));
-      const list = Array.isArray(data) ? data : data.trustedPublishers ?? data.objects ?? [];
-      if (!Array.isArray(list)) process.exit(2);
-      for (const t of list) {
-        const text = JSON.stringify(t).toLowerCase();
-        if (!text.includes("github") || text.includes(want)) continue;
-        if (!t.id) process.exit(3);
-        console.log(t.id);
+      const raw = require("fs").readFileSync(0, "utf8").trim();
+      if (!raw.startsWith("{") && !raw.startsWith("[")) process.exit(0);
+      const data = JSON.parse(raw.startsWith("[") ? raw : `[${raw.replace(/}\s*{/g, "},{")}]`);
+      for (const t of data) {
+        if (typeof t !== "object" || !t.id || !t.type) process.exit(2);
+        if (t.type !== "github") continue;
+        if (typeof t.repository !== "string") process.exit(3);
+        if (t.repository.toLowerCase() === want) console.log("have");
+        else console.log(t.id);
       }' <<<"$listing"); then
       echo "fail  $name: unexpected 'npm trust list' output; check it with $NPM trust list $name"
       failed+=("$name")
       continue
     fi
-    for id in $stale; do
+    have=""
+    stale=()
+    for word in $found; do
+      if [ "$word" = have ]; then have=1; else stale+=("$word"); fi
+    done
+    for id in ${stale[@]+"${stale[@]}"}; do
       echo "revoke $name $id"
       if [ -z "$dry_run" ] && ! $NPM trust revoke "$name" --id="$id" --yes; then
         failed+=("$name")
         continue 2
       fi
     done
+    if [ -n "$have" ]; then
+      echo "ok    $name already trusts $REPO"
+      sleep 2
+      continue
+    fi
   fi
   echo "trust $name"
   if ! $NPM trust github "$name" --repo "$REPO" --file "$WORKFLOW" \
