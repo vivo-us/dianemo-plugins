@@ -74,9 +74,10 @@ for name in "${packages[@]}"; do
   fi
   if [ -n "$replace" ]; then
     if ! listing=$($NPM trust list "$name" --json 2>"$errors"); then
-      # Usually the 5-minute 2FA skip ran out: confirm again interactively, then retry.
+      # Usually the 5-minute 2FA skip ran out: confirm again interactively (npm only
+      # prompts when its output is the terminal), then retry.
       echo "npm wants 2FA again for $name; tick \"skip for the next 5 minutes\"."
-      if ! $NPM trust list "$name" >/dev/null \
+      if ! $NPM trust list "$name" \
         || ! listing=$($NPM trust list "$name" --json 2>"$errors"); then
         echo "fail  $name: could not list its publishers:"
         sed 's/^/        /' "$errors" | tail -5
