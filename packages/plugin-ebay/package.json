@@ -1,6 +1,6 @@
 {
   "name": "@dianemo/plugin-ebay",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "eBay plugin — inventory and order management",
   "type": "module",
   "main": "./dist/index.js",

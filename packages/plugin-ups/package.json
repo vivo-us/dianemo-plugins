@@ -1,6 +1,6 @@
 {
   "name": "@dianemo/plugin-ups",
-  "version": "3.0.1",
+  "version": "3.1.0",
   "description": "UPS plugin — shipping, rating, tracking, pickups, customs, delivery intercept and freight forwarding",
   "type": "module",
   "main": "./dist/index.js",

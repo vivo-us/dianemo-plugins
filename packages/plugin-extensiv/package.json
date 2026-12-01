@@ -1,6 +1,6 @@
 {
   "name": "@dianemo/plugin-extensiv",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "Extensiv (3PL Central) plugin — multi-warehouse inventory and orders",
   "type": "module",
   "main": "./dist/index.js",
