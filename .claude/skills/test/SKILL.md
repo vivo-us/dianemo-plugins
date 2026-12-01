@@ -17,7 +17,7 @@ test covers it and a test's path tells you what it covers (standards 5.11, 4.6).
 This repository predates that layout. A package's tests are in `packages/<name>/test/`, named for
 the request family or module they cover (`packages/plugin-fedex/test/shipping.test.ts` covers
 `src/requests/shipping/`), and the repo-wide suites are in the root `test/`. Neither is published:
-a package's `files` lists `dist`, `src` and `docs`, never `test`. `plugin-fedex` is the worked
+a package's `files` lists `dist` and `docs`, never `test` or `src`. `plugin-fedex` is the worked
 example of per-package tests: request routing, the rate-limit calibration and the binding guards.
 
 Four repo-wide suites catch what per-package tests can't. If you add or restructure a plugin, they

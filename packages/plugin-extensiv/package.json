@@ -120,8 +120,7 @@
     "NOTICE",
     "README.md",
     "dist",
-    "docs",
-    "src"
+    "docs"
   ],
   "engines": {
     "node": ">=22"

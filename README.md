@@ -97,7 +97,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for the checks to run before a pull reque
 ## Documentation
 
 Vendor findings live in the package they describe, in `packages/plugin-<name>/docs/`, and ship in
-its tarball so the pointers in its published `src/` resolve; the [Packages](#packages) table links
+its tarball so the pointers in its published `dist/` resolve; the [Packages](#packages) table links
 each one. Repo-wide concerns live in [`docs/`](docs/):
 
 | Document                                              | What it covers                                                       |
@@ -135,8 +135,8 @@ publishes a figure" is a finding. The `comments` skill
   - Eight rate limits are this repository's own ceilings, not vendor figures; each says so where it
     is declared.
 - **Standards:** `pack:check` and `readme:check` still run this repository's own scripts rather than
-  the shared ones, which don't yet fit packages that ship `src/` or README examples that need real
-  credentials.
+  the shared ones, which fail `plugin-kit`'s types-only peer dependency and can't run README examples
+  that need real credentials.
 
 ## License
 

@@ -141,8 +141,8 @@ date checked.
 
 - **A vendor finding goes in the package it describes**, at
   `packages/plugin-<name>/docs/<name>-api.md`: rate-limit evidence, wire quirks, and the open
-  questions that need a real account. That folder ships in the tarball, so a pointer in `src/`
-  resolves for a consumer reading the published source.
+  questions that need a real account. That folder ships in the tarball, and comments survive into
+  `dist/`, so a pointer resolves for a consumer reading the published code.
 - **A finding that outlives one package goes in the repo's `docs/`**: `core-behaviour.md`,
   `oauth-grants.md`, `package-exports.md`, `dependency-hygiene.md`, `open-questions.md`.
 - **A pointer says which `docs/` it means.** No prefix is the package's own, relative to the

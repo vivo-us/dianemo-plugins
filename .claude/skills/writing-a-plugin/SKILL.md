@@ -238,7 +238,7 @@ Anything you need only for types goes in `devDependencies` — type-only imports
 elided at build, and `pack:check` fails a declared dependency that is never imported.
 
 ```json
-"files": ["LICENSE", "NOTICE", "README.md", "dist", "src"]
+"files": ["LICENSE", "NOTICE", "README.md", "dist", "docs"]
 ```
 
 **Do not hand-write the `exports` map.** Run `npm run exports`; it is generated from the

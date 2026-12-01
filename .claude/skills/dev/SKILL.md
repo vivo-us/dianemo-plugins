@@ -52,10 +52,11 @@ Every repository has these (standards 4.2, 4.6, 7.1):
 | `clean`                       | Each package's `dist/`                                                               |
 
 Two scripts differ from the standard here. `pack:check` and `readme:check` still run this repo's
-own `scripts/verify-package.mjs` and `scripts/verify-readme-examples.mjs`: the shared
-`check-pack.ts` rejects the `src/` every package here ships, and the shared
-`check-readme-examples.ts` runs every block, while these READMEs' examples need real credentials
-and Redis, so `readme:check` type-checks each README's **first** ` ```ts ` block and runs nothing.
+own `scripts/verify-package.mjs` and `scripts/verify-readme-examples.mjs`. The shared
+`check-pack.ts` fails `@dianemo/plugin-kit`'s types-only peer dependency on `@dianemo/core`, and
+reads an import inside a comment in `plugin-shopify`. The shared `check-readme-examples.ts` runs
+every block, while these READMEs' examples need real credentials and Redis, so `readme:check`
+type-checks each README's **first** ` ```ts ` block and runs nothing.
 
 <!-- /project -->
 
