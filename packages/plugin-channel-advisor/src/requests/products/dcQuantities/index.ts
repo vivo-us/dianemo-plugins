@@ -1,7 +1,7 @@
 import handleQueryOptions from "../../handleQueryOptions.js";
 import handleCaRequest from "../../handleCaRequest.js";
-import { CAResultList } from "../../types.js";
-import {
+import type { CAResultList } from "../../types.js";
+import type {
   DCQuantity,
   GetProductDcQuantitiesOptions,
   UpdateProductDcQuantitiesData,

@@ -1,4 +1,4 @@
-import { AmazonJobStatusBaseType } from "../reports/types.js";
+import type { AmazonJobStatusBaseType } from "../reports/types.js";
 
 type AmazonFeedTypes =
   | "JSON_LISTINGS_FEED"

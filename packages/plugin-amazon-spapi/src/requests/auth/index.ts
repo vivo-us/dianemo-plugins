@@ -1,6 +1,6 @@
-import { OAuthGrantTypeResponse } from "@dianemo/core/client/types";
-import { GetRDTResponse, RestrictedResource } from "./types.js";
-import { AwsRegion } from "../../utils/amazonSpapiData.js";
+import type { OAuthGrantTypeResponse } from "@dianemo/core/client/types";
+import type { GetRDTResponse, RestrictedResource } from "./types.js";
+import type { AwsRegion } from "../../utils/amazonSpapiData.js";
 import handleSpapiRequest from "../handleSpapiRequest.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 import url from "node:url";

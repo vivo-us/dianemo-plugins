@@ -1,5 +1,8 @@
-import { FedExDutiesTaxesRequest, FedExDutiesTaxesResponse } from "./types.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
+import type {
+  FedExDutiesTaxesRequest,
+  FedExDutiesTaxesResponse,
+} from "./types.js";
 
 export const estimateDutiesAndTaxes = async (
   clientName: string,

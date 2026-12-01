@@ -1,6 +1,6 @@
 import handleQueryOptions from "../../handleQueryOptions.js";
 import handleCaRequest from "../../handleCaRequest.js";
-import {
+import type {
   GetPickupLabelOptions,
   PickupLabel,
   PurchaseShippingLabelData,

@@ -1,7 +1,7 @@
 import handleQueryOptions from "../handleQueryOptions.js";
-import { CAResult, CAResultList } from "../types.js";
+import type { CAResult, CAResultList } from "../types.js";
 import handleCaRequest from "../handleCaRequest.js";
-import {
+import type {
   CreateOrder,
   GetOrder,
   GetOrderItem,

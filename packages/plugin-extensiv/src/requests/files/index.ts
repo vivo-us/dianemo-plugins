@@ -1,6 +1,6 @@
-import { OrderFile, OrderFilesSummary } from "./types.js";
+import type { OrderFile, OrderFilesSummary } from "./types.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import { ExtensivListOptions } from "../types.js";
+import type { ExtensivListOptions } from "../types.js";
 
 /**
  * Extensiv's documented escape for a `.` in a file-name path segment, so

@@ -1,4 +1,4 @@
-import { WalmartBoolean, WalmartPrice } from "../types.js";
+import type { WalmartBoolean, WalmartPrice } from "../types.js";
 
 export interface GetItemsParams {
   nextCursor?: string;

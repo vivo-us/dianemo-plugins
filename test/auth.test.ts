@@ -11,7 +11,7 @@ import { join } from "node:path";
  * Whether a client this catalogue builds can actually obtain a token — the seam
  * the other three checks leave open. `allPlugins` proves a template registers,
  * `requestClientNames` stubs `handleRequest` before any token exchange, and
- * `verify:pack` composes without ever calling; all three stayed green through
+ * `pack:check` composes without ever calling; all three stayed green through
  * six auth blockers.
  *
  * Assertions read the *resolved* client rather than any plugin's source, which

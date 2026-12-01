@@ -1,6 +1,6 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 import { neweggSubClient } from "../utils.js";
-import {
+import type {
   NeweggGetOrdersFilters,
   NeweggGetOrdersData,
   NeweggGetOrdersResponse,

@@ -1,4 +1,4 @@
-import { FedExResponse } from "../types.js";
+import type { FedExResponse } from "../types.js";
 
 export interface FedExValidateAddressRequest {
   /** YYYY-MM-DD */

@@ -1,4 +1,4 @@
-import { ShopifyRecordTypes } from "../types.js";
+import type { ShopifyRecordTypes } from "../types.js";
 
 /**
  * Spelled out rather than derived. Splitting on `_` and PascalCasing each word is

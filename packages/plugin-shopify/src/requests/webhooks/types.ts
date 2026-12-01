@@ -1,4 +1,4 @@
-import { GetManyBasicOptions, GetManyResponse } from "../types.js";
+import type { GetManyBasicOptions, GetManyResponse } from "../types.js";
 
 type WebhookFormat = "JSON" | "XML";
 

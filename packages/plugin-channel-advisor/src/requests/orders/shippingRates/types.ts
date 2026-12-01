@@ -1,5 +1,5 @@
-import { LabelFormat } from "../fulfillments/types.js";
-import { CAQueryOptions } from "../../types.js";
+import type { LabelFormat } from "../fulfillments/types.js";
+import type { CAQueryOptions } from "../../types.js";
 
 export type GetPickupLabelOptions = CAQueryOptions<keyof PickupLabel>;
 

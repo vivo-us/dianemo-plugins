@@ -1,7 +1,10 @@
-import { GetProductTypeResponse, GetProductTypesResponse } from "./types.js";
-import { AwsRegion } from "../../utils/amazonSpapiData.js";
+import type { AwsRegion } from "../../utils/amazonSpapiData.js";
 import handleSpapiRequest from "../handleSpapiRequest.js";
 import { sellingPartnerIdOf } from "../clientName.js";
+import type {
+  GetProductTypeResponse,
+  GetProductTypesResponse,
+} from "./types.js";
 
 export const getProductTypes = async (
   clientName: string,

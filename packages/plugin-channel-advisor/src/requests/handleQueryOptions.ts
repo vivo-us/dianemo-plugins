@@ -1,7 +1,7 @@
 import { escapeODataString } from "./odata.js";
 import { RequestError } from "@dianemo/core";
 import { DateTime } from "luxon";
-import {
+import type {
   CAQueryFilterGroup,
   CAPagingQueryOptions,
   CAQueryOptions,

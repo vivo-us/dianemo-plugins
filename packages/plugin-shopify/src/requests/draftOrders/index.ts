@@ -1,6 +1,6 @@
 import { MUTATION_COST, OBJECT_COST } from "../utils/queryCost.js";
 import handleGraphQLRequest from "../handleGraphQLRequest.js";
-import {
+import type {
   ShopifyCreateDraftOrder,
   ShopifyCreateDraftOrderResponseData,
   ShopifyGetDraftOrderResponseData,

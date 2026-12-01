@@ -1,4 +1,8 @@
-import { UnisBaseReceipt, UnisBaseReceiptItem, UnisPaging } from "../types.js";
+import type {
+  UnisBaseReceipt,
+  UnisBaseReceiptItem,
+  UnisPaging,
+} from "../types.js";
 
 export interface SearchUnisReceiptsDataResponse {
   Receipts: UnisReceipt[];

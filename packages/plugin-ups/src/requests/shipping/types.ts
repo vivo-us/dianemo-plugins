@@ -1,4 +1,4 @@
-import { CurrencyCodes } from "@dianemo/plugin-kit";
+import type { CurrencyCodes } from "@dianemo/plugin-kit";
 
 /**
  * Wire types for UPS Shipping (Ship, Void, Label Recovery), mirrored from the

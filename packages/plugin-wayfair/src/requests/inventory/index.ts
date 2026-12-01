@@ -1,6 +1,9 @@
-import { GetWayfairInventoryResponse, WayfairInventoryData } from "./types.js";
 import handleGraphQLRequest from "../handleGraphQLRequest.js";
 import { RequestError } from "@dianemo/core";
+import type {
+  GetWayfairInventoryResponse,
+  WayfairInventoryData,
+} from "./types.js";
 
 const PAGE_SIZE = 100;
 

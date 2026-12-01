@@ -1,5 +1,5 @@
 import { makeUpsAddressValidationRequest } from "../src/requests/addressValidation/index.js";
-import { XAVRequest } from "../src/requests/addressValidation/types.js";
+import type { XAVRequest } from "../src/requests/addressValidation/types.js";
 import RequestHandler, { memoryBackend } from "@dianemo/core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { resetBinding } from "@dianemo/plugin-kit/testing";

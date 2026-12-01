@@ -1,7 +1,7 @@
-import { GetCompaniesResponse, GetCompanyResponse } from "./types.js";
+import type { GetCompaniesResponse, GetCompanyResponse } from "./types.js";
 import { OBJECT_COST, connectionCost } from "../utils/queryCost.js";
 import handleGraphQLRequest from "../handleGraphQLRequest.js";
-import { GetManyBasicOptions } from "../types.js";
+import type { GetManyBasicOptions } from "../types.js";
 import { RequestError } from "@dianemo/core";
 import {
   basicListArgumentTypes,

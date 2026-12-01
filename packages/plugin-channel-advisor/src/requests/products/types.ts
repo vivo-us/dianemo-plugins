@@ -1,10 +1,10 @@
-import { CAPagingQueryOptions, CAQueryOptions, Flag } from "../types.js";
-import { BundleComponent } from "./bundleComponents/types.js";
-import { DCQuantity } from "./dcQuantities/types.js";
-import { Attribute } from "./attributes/types.js";
-import { Child } from "./children/types.js";
-import { Image } from "./images/types.js";
-import { Label } from "./labels/types.js";
+import type { CAPagingQueryOptions, CAQueryOptions, Flag } from "../types.js";
+import type { BundleComponent } from "./bundleComponents/types.js";
+import type { DCQuantity } from "./dcQuantities/types.js";
+import type { Attribute } from "./attributes/types.js";
+import type { Child } from "./children/types.js";
+import type { Image } from "./images/types.js";
+import type { Label } from "./labels/types.js";
 
 export type GetProductsOptions = CAPagingQueryOptions<
   keyof GetProduct,

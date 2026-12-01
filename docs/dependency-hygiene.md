@@ -1,6 +1,6 @@
 # Declared dependencies must be imported
 
-`verify:pack` fails if a package declares a runtime `dependency` or
+`pack:check` fails if a package declares a runtime `dependency` or
 `peerDependency` that its built output never imports, or imports a bare specifier
 it never declared.
 

@@ -1,7 +1,8 @@
 import { throttleAwareTransformResponse } from "./throttling.js";
-import RequestHandler, { buildClientName } from "@dianemo/core";
-import { GraphQLResponse } from "./requests/types.js";
-import {
+import type { GraphQLResponse } from "./requests/types.js";
+import type RequestHandler from "@dianemo/core";
+import { buildClientName } from "@dianemo/core";
+import type {
   CreateClientData,
   RateLimitChange,
   TokenCredentials,

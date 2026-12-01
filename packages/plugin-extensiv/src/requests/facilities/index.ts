@@ -1,5 +1,5 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import { ExtensivListOptions } from "../types.js";
+import type { ExtensivListOptions } from "../types.js";
 
 export const getFacilities = async (
   clientName: string,

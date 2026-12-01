@@ -1,4 +1,4 @@
-import { CAPagingQueryOptions, CAQueryOptions } from "../../types.js";
+import type { CAPagingQueryOptions, CAQueryOptions } from "../../types.js";
 
 export type GetOrderCustomFieldsOptions = CAPagingQueryOptions<
   keyof CustomField

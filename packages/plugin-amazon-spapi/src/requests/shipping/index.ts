@@ -1,6 +1,6 @@
-import { AwsRegion } from "../../utils/amazonSpapiData.js";
+import type { AwsRegion } from "../../utils/amazonSpapiData.js";
 import handleSpapiRequest from "../handleSpapiRequest.js";
-import {
+import type {
   AmazonShipmentCancellationResponse,
   AmazonPurchaseShipmentResponse,
   AmazonPurchaseShipmentRequest,

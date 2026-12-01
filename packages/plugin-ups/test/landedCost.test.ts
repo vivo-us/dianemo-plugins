@@ -1,4 +1,4 @@
-import { UpsLandedCostRequest } from "../src/requests/landedCost/types.js";
+import type { UpsLandedCostRequest } from "../src/requests/landedCost/types.js";
 import { getLandedCostQuote } from "../src/requests/landedCost/index.js";
 import RequestHandler, { memoryBackend } from "@dianemo/core";
 import { afterEach, describe, expect, it, vi } from "vitest";

@@ -1,8 +1,8 @@
 import handleQueryOptions from "../../handleQueryOptions.js";
-import { CAResult, CAResultList } from "../../types.js";
+import type { CAResult, CAResultList } from "../../types.js";
 import handleCaRequest from "../../handleCaRequest.js";
 import { odataKey } from "../../odata.js";
-import {
+import type {
   GetProductLabelOptions,
   GetProductLabelsOptions,
   Label,

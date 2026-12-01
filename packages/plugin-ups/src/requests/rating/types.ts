@@ -1,5 +1,5 @@
-import { UPSVersion, UpsValidCountryCode, Indicator } from "../types.js";
-import { CurrencyCodes } from "@dianemo/plugin-kit";
+import type { UPSVersion, UpsValidCountryCode, Indicator } from "../types.js";
+import type { CurrencyCodes } from "@dianemo/plugin-kit";
 
 /** Request types */
 

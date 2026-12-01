@@ -4,7 +4,7 @@ import {
   OBJECT_COST,
   connectionCost,
 } from "../utils/queryCost.js";
-import {
+import type {
   FulfillmentOrderByOrderIdResponse,
   FulfillmentOrdersNode,
   ShopifyFulfillmentCreateConfig,

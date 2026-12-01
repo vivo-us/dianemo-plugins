@@ -1,5 +1,5 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import {
+import type {
   FedExRegulatoryProfileRequest,
   FedExRegulatoryProfileResponse,
 } from "./types.js";

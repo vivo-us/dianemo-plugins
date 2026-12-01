@@ -1,4 +1,4 @@
-import { UpsForwardingHeaders } from "./types.js";
+import type { UpsForwardingHeaders } from "./types.js";
 import { upsSubClient } from "../utils.js";
 
 /** Pinned to the only value the spec lists — see docs/ups-api.md#version-pins */

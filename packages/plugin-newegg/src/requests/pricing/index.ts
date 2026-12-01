@@ -2,7 +2,7 @@ import { tryHandleRequest } from "@dianemo/plugin-kit";
 import { NeweggItemUpdateType } from "../types.js";
 import { submitFeed } from "../feeds/index.js";
 import { neweggSubClient } from "../utils.js";
-import {
+import type {
   NeweggDetailedItemPricing,
   NeweggGetItemPricingData,
   NeweggGetItemPricingResponse,

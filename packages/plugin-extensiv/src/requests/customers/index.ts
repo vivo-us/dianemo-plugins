@@ -1,5 +1,5 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import { GetCustomersOptions } from "./types.js";
+import type { GetCustomersOptions } from "./types.js";
 
 export const getCustomers = async (
   clientName: string,

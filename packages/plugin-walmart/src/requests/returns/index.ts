@@ -1,4 +1,4 @@
-import { WalmartReturn, GetWalmartReturnsData } from "./types.js";
+import type { WalmartReturn, GetWalmartReturnsData } from "./types.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 import { RequestError } from "@dianemo/core";
 

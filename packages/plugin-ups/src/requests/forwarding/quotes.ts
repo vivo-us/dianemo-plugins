@@ -1,6 +1,6 @@
 import { forwardingClient, forwardingHeaders, forwardingUrl } from "./utils.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import {
+import type {
   UpsForwardingBookingResponseV1,
   UpsForwardingGetQuoteParams,
   UpsForwardingHeaders,

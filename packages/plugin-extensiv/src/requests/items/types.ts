@@ -1,4 +1,4 @@
-import { ExtensivNamedId, ExtensivWeightedDimensions } from "../types.js";
+import type { ExtensivNamedId, ExtensivWeightedDimensions } from "../types.js";
 
 interface Item {
   ReadOnly: ItemInfo;

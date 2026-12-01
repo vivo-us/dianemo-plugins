@@ -1,4 +1,4 @@
-import { ExtensivNamedId } from "../types.js";
+import type { ExtensivNamedId } from "../types.js";
 
 export interface OrderFile {
   DocName: string;

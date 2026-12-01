@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { resetBinding } from "@dianemo/plugin-kit/testing";
 import { TEST_KEY } from "../../../test/fixtures/key.js";
 import ups from "../src/index.js";
-import {
+import type {
   UpsDeliveryInterceptParams,
   UpsDeliveryInterceptRequestV2,
 } from "../src/requests/deliveryIntercept/types.js";

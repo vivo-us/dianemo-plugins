@@ -1,4 +1,4 @@
-import { WalmartBoolean, WalmartError, WalmartPrice } from "../types.js";
+import type { WalmartBoolean, WalmartError, WalmartPrice } from "../types.js";
 
 // Shapes follow Walmart's PRICE_AND_PROMOTION feed specification.
 

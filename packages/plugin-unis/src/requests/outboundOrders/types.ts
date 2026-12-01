@@ -1,4 +1,4 @@
-import { CurrencyCodes } from "@dianemo/plugin-kit";
+import type { CurrencyCodes } from "@dianemo/plugin-kit";
 
 /** A Date in the YYYYMMDDHHMMSS format */
 export type DateTimeString = string;

@@ -1,4 +1,4 @@
-import { MultiRecord, GetManyResponse, ShopifyMoneyV2 } from "../types.js";
+import type { MultiRecord, GetManyResponse, ShopifyMoneyV2 } from "../types.js";
 
 export interface ShopifyOrder {
   id: string;

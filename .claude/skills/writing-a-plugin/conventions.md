@@ -1,12 +1,10 @@
----
-name: typescript-conventions
-description: TypeScript conventions for dianemo-plugins — file and function size, section order, where types and helpers live, named signature types, assigning awaits, error-code rules, why-only comments and when a finding belongs in docs/ instead. Applies to .ts in every package. Use when writing or refactoring any TypeScript here — adding a request function, splitting a long file, tidying code, reviewing a diff for style, or deciding whether a helper is worth extracting. For adding a whole new plugin see writing-a-plugin; for the checks before committing see pre-commit-checks.
----
+# Code conventions inside a package
 
-# TypeScript conventions
-
-House rules for a TypeScript file in this repo. Apply them to any file you create or
-meaningfully change. Do not reformat untouched files as a side errand.
+House rules for a TypeScript file in a plugin or `plugin-kit`, on top of the VIVO coding standards'
+[code style](https://github.com/vivo-us/vivo-coding-standards/blob/master/standards/code-style.md).
+Apply them to any file you create or meaningfully change; don't reformat untouched files as a side
+errand. Comments follow the `comments` skill, which carries this repository's rules on `docs/`
+pointers and rate-limit sources.
 
 This is a **library of API clients**, not an application. Almost every file is one of
 four kinds, and several rules below depend on which:
@@ -177,120 +175,3 @@ A module's own primary export being imported by its one caller is not "shared".
 Note that the exports generator walks every `.ts` under `src/requests/`, so a helper
 there becomes a public subpath. That is harmless, but do not put anything there you
 would be unhappy to see imported.
-
-## Comments
-
-The bar is **why-only**: a comment must say something the code and its names cannot.
-If a reader could recover the comment by reading the function it sits on, delete it.
-
-Measured baseline: the repo runs 3–8% comment lines by package. A folder sitting well
-above that is a signal to re-read its comments, not a badge.
-
-### Three things earn a comment
-
-1. **A rejected alternative.** "A plain `Error`, not a `BaseError`: BullMQ stores
-   `err.message` as `failedReason`, and `BaseError` replaces it with its error-code
-   text, which reads as a malformed job rather than a delivery failure."
-2. **External behaviour a reader cannot see from here.** An API that returns null
-   where it looks complete, a field that persists across a print job, a header whose
-   absence is a 428.
-3. **A consequence that is not local.** "Record before reporting the failure, so
-   whatever landed is never re-sent." The next line looks harmless; the ordering is
-   load-bearing.
-
-### Delete on sight
-
-- **Doc comments that restate the name.** `/** By fulfillment, each group in shipment
-id order. */` on `groupShipments`; `/** Destinations still outstanding. */` on
-  `DeliveryLegs`. The name is the comment.
-- **`@param` / `@returns` / `@throws`.** TypeScript already states every one of these,
-  and the prose invariably drifts from the signature. Strip tag-only JSDoc blocks from
-  any file you are already editing — keep any real prose in the block. Do not open
-  unrelated files to do this.
-- **Narration of the next line.** If the comment and the statement say the same thing
-  in two languages, keep the statement.
-- **Commented-out code.** Git has it.
-
-### Parameter comments go in the JSDoc
-
-A comment interleaved in a parameter list breaks the signature apart, and the reader
-loses the shape of the call — the same cost as an inline structural type. When a
-parameter needs explaining, explain it in the function's JSDoc block.
-
-This is not a licence to reintroduce `@param {string} id - the id of the thing`. The
-why-only bar still applies: a parameter gets a line only when there is something to
-say that its name and type cannot, which for most parameters is nothing. The rule
-above about stripping tag-only JSDoc is about exactly that restatement — a `@param`
-carrying a real reason is prose, and stays.
-
-### Measured findings go to `docs/`
-
-A finding that took a query, a sample, or a support ticket to establish is worth
-keeping — but it is documentation, not a comment. Write it up and leave the code a
-one-line pointer. Keep the numbers in the doc — "measured over 445 orders: 0 without,
-525 with" is the whole value; a finding with the evidence stripped out is just an
-assertion.
-
-Add a section to an existing file rather than starting a new one when the area is
-already covered.
-
-### Which `docs/` a write-up goes to
-
-**A vendor finding goes in the package it describes**, at
-`packages/plugin-<name>/docs/<name>-api.md`: rate-limit evidence, wire quirks, and the
-open questions that need a real account. That directory is in the package's `files`
-array, so it ships in the tarball and a pointer left in `src/` still resolves for a
-consumer reading the published source.
-
-**A finding that outlives one package goes in the repo's `docs/`** — `core-behaviour.md`
-for `@dianemo/core` behaviour more than one plugin is built around, `oauth-grants.md`
-for the evidence behind `ACCEPTED_GRANTS`, `package-exports.md` and
-`dependency-hygiene.md` for the cross-cutting mechanisms, `open-questions.md` for the
-countable list of what is unresolved.
-
-### A pointer says which `docs/` it means
-
-Both directories are called `docs/`, so the leading character disambiguates:
-
-```ts
-/** Not `_embedded`: see docs/extensiv-api.md#collections-arrive-as-resourcelist */
-/** Core deep-copies this — see /docs/core-behaviour.md#refreshconfig-is-deep-copied-so-it-cannot-hold-a-function */
-```
-
-- **No prefix** — the package's own `docs/`, relative to the package root. This is the
-  common case, and what a vendor pointer always uses.
-- **A leading `/`** — the repo-wide `docs/`, from the repository root.
-
-In Markdown the same two targets are ordinary relative links: a sibling file inside the
-package, or `../../../docs/<file>.md` up to the repo root.
-
-The one case where a package points into another is `plugin-google-vertex-ai` →
-`plugin-google`, which share a vendor and therefore an auth flow. It is written as a
-single explicit link in the doc rather than repeated in each code comment.
-
-### Two rules specific to this repo
-
-**A rate-limit calibration always carries its source.** URL and the date checked, in the
-comment or in the package's `docs/<name>-api.md` section it points at. An uncommented number
-reads as verified. If the vendor publishes nothing, say _that_ — several limits here are
-explicitly this repo's own politeness ceilings and each says so.
-
-**Never flatten "inferred" into "documented".** Vendor documentation, an observed
-response, a vendor's own published client, a third party's schema dump, and an inference
-are five different strengths of claim, and several findings here rest on the weaker ones.
-A comment or doc that flattens them is worse than none, because the next reader cannot
-tell what still needs checking. This distinction is the single most valuable thing in
-several of these files — preserve it through any edit or move.
-
-### Shape
-
-- One line where one line does. A block comment is for something genuinely subtle.
-- Put it on the declaration it explains, not floating above a blank line.
-- Write what is true, not what changed. No "changed this to…", no dates, no initials —
-  that is what `git blame` is for. (A "checked YYYY-MM-DD" stamp on a vendor citation is
-  the exception: it dates the _claim_, not the edit.)
-
-## Verifying a re-layout
-
-Moving declarations is type-neutral, so anything that breaks is a real mistake. Run the
-`pre-commit-checks` skill — it owns the command sequence and the order.

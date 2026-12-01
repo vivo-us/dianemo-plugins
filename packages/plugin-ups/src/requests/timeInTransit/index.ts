@@ -1,5 +1,8 @@
-import { UpsTimeInTransitRequest, UpsTimeInTransitResponse } from "./types.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
+import type {
+  UpsTimeInTransitRequest,
+  UpsTimeInTransitResponse,
+} from "./types.js";
 
 /** The only version the Time In Transit spec documents — see docs/ups-api.md#version-pins */
 const TIME_IN_TRANSIT_VERSION = "v1";

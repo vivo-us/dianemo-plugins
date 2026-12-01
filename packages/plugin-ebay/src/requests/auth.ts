@@ -1,4 +1,4 @@
-import { OAuthGrantTypeResponse } from "@dianemo/core/client/types";
+import type { OAuthGrantTypeResponse } from "@dianemo/core/client/types";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 
 export interface ExchangeAuthCodeForAccessTokenParams {

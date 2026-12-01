@@ -1,4 +1,4 @@
-import { ShopifyResponseUserError } from "../types.js";
+import type { ShopifyResponseUserError } from "../types.js";
 
 type ShopifyBulkOperationStatus =
   | "CANCELED"

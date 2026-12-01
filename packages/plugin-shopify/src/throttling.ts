@@ -1,4 +1,4 @@
-import { GraphQLResponse } from "./requests/types.js";
+import type { GraphQLResponse } from "./requests/types.js";
 
 const THROTTLED_CODE = "THROTTLED";
 

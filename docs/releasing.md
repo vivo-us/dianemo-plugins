@@ -45,12 +45,16 @@ plugin's peer range itself and names every plugin in its plan.
 
 ## The release PR
 
-`create-release-pr.yml` runs on every push to `master`. While a plan is pending it runs
+`create-version-pr.yml` runs on every push to `master`. While a plan is pending it runs
 `npm run release` — which applies the plans, bumps the versions, writes each released
 package's `CHANGELOG.md` and deletes the plans — and opens one PR from
 `chore/release-next`, rebuilding that branch each time `master` gains another plan. Do
 not push to it by hand. `Version Plan Check` skips the `chore/release-` prefix, because
 a release consumes the plans the check looks for.
+
+Its title is a Conventional Commits header, as `labels.yml` requires of every PR:
+`chore(release): release @dianemo/plugin-fedex 2.1.0` for one package, and
+`chore(release): release 22 packages` for more, with the list in the body.
 
 The workflow does two things `npm run release` does not. It syncs the lockfile with
 `npm install --package-lock-only`, since `nx.json` skips it, and it runs
@@ -65,7 +69,8 @@ A push made with the built-in token starts no workflows, so the release workflow
 
 `publish.yml` runs on every push to `master` but publishes only when the push merged a
 PR from a `chore/release-` branch of this repository. It publishes each version
-`master` names that npm does not have — `plugin-kit` first — and tags the commit
+`master` names that npm does not have, in the order `nx.json`'s `release.projects`
+lists them — `plugin-kit` first — and tags the commit
 `<package>@<version>`. **Never name another branch `chore/release-…`.**
 
 It authenticates through npm trusted publishing, so there is no token and no one-time
@@ -88,7 +93,7 @@ run `Publish` from the Actions tab to send whatever was queued behind it.
 
 ## By hand
 
-Should `create-release-pr.yml` be unavailable, make the same PR from a branch named
+Should `create-version-pr.yml` be unavailable, make the same PR from a branch named
 `chore/release-<date>`, running `npm run release`, the changelog script and
 `npm install --package-lock-only` yourself. Merging it publishes like any other release
 PR.

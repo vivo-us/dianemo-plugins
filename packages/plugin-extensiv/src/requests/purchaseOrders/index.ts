@@ -1,6 +1,6 @@
-import { ExtensivListOptions, ExtensivRecordList } from "../types.js";
+import type { ExtensivListOptions, ExtensivRecordList } from "../types.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import {
+import type {
   CreatePurchaseOrderData,
   ExtensivCreatePurchaseOrderResponse,
   ExtensivPurchaseOrder,

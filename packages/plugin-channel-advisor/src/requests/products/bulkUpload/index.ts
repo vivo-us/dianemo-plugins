@@ -1,6 +1,6 @@
 import handleCaRequest from "../../handleCaRequest.js";
 import { RequestError } from "@dianemo/core";
-import {
+import type {
   BulkProductUploadData,
   BulkProductUploadFormat,
   BulkProductUploadResponse,

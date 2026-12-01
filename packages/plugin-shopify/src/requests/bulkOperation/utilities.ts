@@ -1,4 +1,4 @@
-import { ShopifyCreateBulkOperationResponse } from "./types.js";
+import type { ShopifyCreateBulkOperationResponse } from "./types.js";
 import { RequestError } from "@dianemo/core";
 import shopify from "../index.js";
 

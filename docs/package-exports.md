@@ -2,7 +2,7 @@
 
 Every plugin's `exports` map is generated from the files on disk by
 `scripts/generate-exports.mjs`. `npm run exports` rewrites them;
-`npm run exports:check` fails if any has gone stale, and `verify:pack` runs that
+`npm run exports:check` fails if any has gone stale, and `pack:check` runs that
 check.
 
 ## Why they are enumerated rather than wildcarded
@@ -62,7 +62,7 @@ a consumer while every in-repo test keeps passing, because tests import by
 filesystem path and never consult `package.json`. Two things catch that:
 
 - `npm run exports:check` compares each map against the files on disk.
-- `verify:pack` imports one directory-form subpath per package _from the installed
+- `pack:check` imports one directory-form subpath per package _from the installed
   tarball_, which is the only place resolution can actually be proven. It resolved
   23 subpaths before this change; it resolves 35 today.
 

@@ -1,6 +1,6 @@
 ---
 name: writing-a-plugin
-description: How to add a new plugin package to dianemo-plugins — the file layout, the definePlugin entry, the client template and its auth block, request functions, the repo-wide files a new package must be added to, and the checks that catch the mistakes local correctness misses. Use when adding a plugin for a new API, scaffolding a package under packages/, or reviewing a newly added plugin. For style within a file see typescript-conventions; for the checks before committing see pre-commit-checks.
+description: How to add a new plugin package to dianemo-plugins — the file layout, the definePlugin entry, the client template and its auth block, request functions, the repo-wide files a new package must be added to, and the checks that catch the mistakes local correctness misses. Use when adding a plugin for a new API, scaffolding a package under packages/, or reviewing a newly added plugin, and when writing or refactoring TypeScript in any package — conventions.md here holds the in-file rules (size, request functions, sub-clients, error codes). For the checks before committing see dev.
 ---
 
 # Writing a plugin
@@ -9,7 +9,8 @@ One published package per external API. `packages/plugin-fedex` is the reference
 implementation — the v1.0.0 validation called it the strongest package in the
 catalogue, and copying its shape is the fastest way to get this right.
 
-Read `typescript-conventions` for style within a file. This skill is about the package.
+[conventions.md](conventions.md) has the rules within a file, and the `comments` skill the rules for
+comments and `docs/` pointers. This skill is about the package.
 
 ## Before you write anything: three vendor questions
 
@@ -35,7 +36,7 @@ three are expensive to change after publish.
 ```
 packages/plugin-<name>/
   LICENSE                  copy verbatim from any sibling
-  NOTICE                   copy verbatim from any sibling
+  NOTICE                   a sibling's, with this package's name on line 1
   README.md                see "The README compiles" below
   package.json             see "package.json" below
   tsconfig.json            3 lines, copy verbatim
@@ -215,7 +216,7 @@ export const cancelShipment = async (
   amazon-spapi used `amazon.*` against a template called `amazonSpapi`, the only package
   in the catalogue whose metric labels did not match itself.
 - Each distinct failure gets its own error code — a three-letter prefix unique to the
-  package plus four digits. See `typescript-conventions`.
+  package plus four digits. See [conventions.md](conventions.md#error-codes).
 
 ## `package.json`
 
@@ -234,7 +235,7 @@ singleton state, so a second copy in `node_modules` would mean two bindings; a p
 single-copy by construction.
 
 Anything you need only for types goes in `devDependencies` — type-only imports are
-elided at build, and `verify:pack` fails a declared dependency that is never imported.
+elided at build, and `pack:check` fails a declared dependency that is never imported.
 
 ```json
 "files": ["LICENSE", "NOTICE", "README.md", "dist", "src"]
@@ -245,7 +246,7 @@ files on disk. See `docs/package-exports.md`.
 
 ## The README compiles
 
-`npm run verify:readme` extracts each README's **first ```ts block** and type-checks it
+`npm run readme:check` extracts each README's **first ```ts block** and type-checks it
 against the built package. Follow a sibling's structure: title, one-line description,
 the install line, a `## Setup` block that constructs a handler, calls
 `addTemplateClient`, builds a client name with `buildClientName`, and makes one real
@@ -261,7 +262,8 @@ hard-coded counts and per-plugin cases:
 | `test/allPlugins.test.ts`         | bump `expect(pluginDirs.length).toBe(21)`                                                                                                           |
 | `test/requestClientNames.test.ts` | a `CASES` entry driving one real request function, and bump `expect(CASES.length).toBe(21)`                                                         |
 | `test/auth.test.ts`               | a `CASES` entry with plausible credentials; its "covers every plugin package" test compares against the directory listing, so a missing entry fails |
-| `README.md`                       | a row in the catalogue table                                                                                                                        |
+| `README.md`                       | a row in the `## Packages` table                                                                                                                    |
+| `nx.json`                         | its name in `release.projects`, after `@dianemo/plugin-kit`: `publish.yml` publishes in that order                                                  |
 | `docs/<name>-api.md`              | in the **package**: the rate-limit evidence and any wire quirks; add `"docs"` to its `files`                                                        |
 | `/docs/oauth-grants.md`           | an `ACCEPTED_GRANTS` entry with a citation, if it is an OAuth plugin                                                                                |
 
@@ -272,8 +274,8 @@ silently skipping it. No plugin in the catalogue is currently exempt.
 
 ## Finishing
 
-Run the `pre-commit-checks` skill. In particular `npm run exports` (the new package's
-map does not exist yet) and `npm run verify:pack` (which is the only thing that proves
+Run the pre-PR checks in the `dev` skill. In particular `npm run exports` (the new package's
+map does not exist yet) and `npm run pack:check` (which is the only thing that proves
 the package works as published rather than as the repo sees it).
 
 A new package needs a version plan like any other change, and its first version is

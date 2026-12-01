@@ -8,7 +8,7 @@ import {
   startDescriptionGuidanceSession,
   submitDescriptionGuidanceFeedback,
 } from "../src/requests/descriptionGuidance/index.js";
-import {
+import type {
   UpsDescriptionGuidanceFeedback,
   UpsDescriptionGuidanceIterateRequest,
   UpsDescriptionGuidanceStartRequest,

@@ -1,3 +1,4 @@
+import type { GetPackageRating } from "../src/requests/rating/types.js";
 import RequestHandler, { memoryBackend } from "@dianemo/core";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { getUpsRate } from "../src/requests/rating/index.js";
@@ -5,7 +6,6 @@ import { resetBinding } from "@dianemo/plugin-kit/testing";
 import { TEST_KEY } from "../../../test/fixtures/key.js";
 import ups from "../src/index.js";
 import {
-  GetPackageRating,
   UPSAdditionalInfoOptions,
   UPSRequestOption,
 } from "../src/requests/rating/types.js";

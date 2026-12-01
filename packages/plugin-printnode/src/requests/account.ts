@@ -1,5 +1,5 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import { Account } from "./types.js";
+import type { Account } from "./types.js";
 
 export const whoAmI = async (clientName: string): Promise<Account> => {
   const res = await tryHandleRequest<Account>(

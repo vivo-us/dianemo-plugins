@@ -8,29 +8,31 @@
     "packages/*"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "check": "npm run check --workspaces --if-present",
+    "build": "nx run-many -t build",
+    "check": "nx run-many -t check && tsc -p tsconfig.scripts.json",
     "clean": "npm run clean --workspaces --if-present",
-    "lint": "eslint packages",
-    "format": "prettier --check \"packages/*/{src,test}/**/*.ts\" \"test/**/*.ts\" \"scripts/*.mjs\" \"docs/*.md\" \"packages/*/docs/*.md\" \"packages/*/README.md\" README.md CLAUDE.md \".claude/skills/**/*.md\"",
-    "format:fix": "prettier --write \"packages/*/{src,test}/**/*.ts\" \"test/**/*.ts\" \"scripts/*.mjs\" \"docs/*.md\" \"packages/*/docs/*.md\" \"packages/*/README.md\" README.md CLAUDE.md \".claude/skills/**/*.md\"",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "test": "vitest run --typecheck",
-    "build:kit": "npm run build -w @dianemo/plugin-kit",
-    "sort-imports": "node scripts/sort-imports.mjs --dir packages && node scripts/sort-imports.mjs --dir test",
-    "sort-imports:check": "node scripts/sort-imports.mjs --check --dir packages && node scripts/sort-imports.mjs --check --dir test",
+    "test:unit": "vitest run",
+    "test:types": "vitest run --typecheck.only",
+    "sort-imports": "node scripts/sort-imports.ts packages test",
+    "sort-imports:check": "node scripts/sort-imports.ts --check packages test",
+    "license:check": "node scripts/check-licenses.ts",
     "exports": "node scripts/generate-exports.mjs",
     "exports:check": "node scripts/generate-exports.mjs --check",
-    "verify:pack": "node scripts/verify-package.mjs",
-    "verify:readme": "node scripts/verify-readme-examples.mjs",
+    "pack:check": "node scripts/verify-package.mjs",
+    "readme:check": "node scripts/verify-readme-examples.mjs",
     "version-plan": "nx release plan",
     "version-plan:check": "nx release plan:check",
     "release": "nx release --skip-publish",
     "release:publish": "nx release publish"
   },
-  "author": "Aaron Leman",
+  "author": "VIVO",
   "license": "Apache-2.0",
   "devDependencies": {
     "@dianemo/backend-redis": "^2.0.2",

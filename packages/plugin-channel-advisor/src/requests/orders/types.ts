@@ -1,7 +1,7 @@
-import { CAPagingQueryOptions, CAQueryOptions, Flag } from "../types.js";
-import { BundleComponent } from "../products/bundleComponents/types.js";
-import { CustomField } from "./customFields/types.js";
-import {
+import type { CAPagingQueryOptions, CAQueryOptions, Flag } from "../types.js";
+import type { BundleComponent } from "../products/bundleComponents/types.js";
+import type { CustomField } from "./customFields/types.js";
+import type {
   FulfillmentExpand,
   GetFulfillment,
   GetFulfillmentItem,

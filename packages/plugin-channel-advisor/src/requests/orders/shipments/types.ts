@@ -1,4 +1,4 @@
-import {
+import type {
   FulfillmentDeliveryStatus,
   FulfillmentType,
 } from "../fulfillments/types.js";

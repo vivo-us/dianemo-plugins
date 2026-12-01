@@ -1,6 +1,6 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import { ExtensivListOptions } from "../types.js";
-import { ItemList } from "./types.js";
+import type { ExtensivListOptions } from "../types.js";
+import type { ItemList } from "./types.js";
 
 export const getItems = async (
   clientName: string,

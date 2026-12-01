@@ -1,5 +1,5 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import { GetPrintersResponse } from "./types.js";
+import type { GetPrintersResponse } from "./types.js";
 
 export const getPrintersById = async (
   clientName: string,

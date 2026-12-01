@@ -1,7 +1,7 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 import { submitFeed } from "../feeds/index.js";
 import FormData from "form-data";
-import {
+import type {
   AllInventoryResponse,
   GetAllInventoryParams,
   GetInventoryParams,

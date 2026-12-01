@@ -1,9 +1,9 @@
-import { AmazonFeedDataType, AmazonUpdateFeedJSON } from "./types.js";
-import { AwsRegion } from "../../utils/amazonSpapiData.js";
+import type { AmazonFeedDataType, AmazonUpdateFeedJSON } from "./types.js";
+import type { AwsRegion } from "../../utils/amazonSpapiData.js";
 import handleSpapiRequest from "../handleSpapiRequest.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 import { RequestError } from "@dianemo/core";
-import {
+import type {
   AmazonFeedDocumentResponse,
   AmazonFeedStatus,
   CreateFeedSpecification,

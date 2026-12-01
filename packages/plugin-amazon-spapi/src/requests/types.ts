@@ -1,5 +1,5 @@
-import { SPAPIEndpointName } from "../utils/amazonSpapiData.js";
-import { RestrictedResource } from "./auth/types.js";
+import type { SPAPIEndpointName } from "../utils/amazonSpapiData.js";
+import type { RestrictedResource } from "./auth/types.js";
 
 export interface SPAPIRequestData {
   endpoint: SPAPIEndpointName;

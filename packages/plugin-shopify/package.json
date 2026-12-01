@@ -200,7 +200,7 @@
     "src"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "build": "npm run clean && tsc -p tsconfig.json",
@@ -216,7 +216,7 @@
     "dianemo-plugin",
     "rate-limit"
   ],
-  "author": "Aaron Leman",
+  "author": "VIVO",
   "license": "Apache-2.0",
   "peerDependencies": {
     "@dianemo/core": "^2.0.0",

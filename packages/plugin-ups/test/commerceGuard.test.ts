@@ -1,4 +1,4 @@
-import { UpsCommerceGuardChargebackVerifyRequestV1 } from "../src/requests/commerceGuard/types.js";
+import type { UpsCommerceGuardChargebackVerifyRequestV1 } from "../src/requests/commerceGuard/types.js";
 import { verifyCommerceGuardChargebackRisk } from "../src/requests/commerceGuard/index.js";
 import RequestHandler, { memoryBackend } from "@dianemo/core";
 import { afterEach, describe, expect, it, vi } from "vitest";

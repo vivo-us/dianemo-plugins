@@ -1,4 +1,4 @@
-import { CurrencyCodes } from "@dianemo/plugin-kit";
+import type { CurrencyCodes } from "@dianemo/plugin-kit";
 
 export type WalmartBoolean = "true" | "false";
 

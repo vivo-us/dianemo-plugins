@@ -1,4 +1,4 @@
-import { GetManyResponse, ShopifyResponseUserError } from "../types.js";
+import type { GetManyResponse, ShopifyResponseUserError } from "../types.js";
 
 export type ShopifyProductStatus = "ACTIVE" | "DRAFT" | "ARCHIVED";
 

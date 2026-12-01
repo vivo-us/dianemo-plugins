@@ -1,4 +1,4 @@
-import { WayfairGraphQLData, WayfairGraphQLResponse } from "./types.js";
+import type { WayfairGraphQLData, WayfairGraphQLResponse } from "./types.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 import { RequestError } from "@dianemo/core";
 

@@ -1,4 +1,4 @@
-import { WalmartBaseError } from "../types.js";
+import type { WalmartBaseError } from "../types.js";
 
 // Shapes follow Walmart's MP_INVENTORY feed specification v1.5.
 
