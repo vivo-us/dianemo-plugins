@@ -1,6 +1,11 @@
-dist/
+node_modules/
+**/dist/
 build/
 coverage/
-node_modules/
 CHANGELOG.md
+package-lock.json
+.nx/
+LICENSE
+.readme-examples/
 *.tsbuildinfo
+vendor-specs/

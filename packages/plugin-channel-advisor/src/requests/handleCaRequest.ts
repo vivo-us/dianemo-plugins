@@ -1,5 +1,5 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import { RequestConfig } from "@dianemo/core";
+import type { RequestConfig } from "@dianemo/core";
 import { grantIdOf } from "./clientName.js";
 
 /**

@@ -1,6 +1,7 @@
-import RequestHandler, { buildClientName } from "@dianemo/core";
 import type { SmartySubClient } from "./requests/utils.js";
-import {
+import type RequestHandler from "@dianemo/core";
+import { buildClientName } from "@dianemo/core";
+import type {
   BaseCredentialsData,
   CreateClientData,
   DeclaredRateLimit,

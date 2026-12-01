@@ -20,11 +20,10 @@
     "NOTICE",
     "README.md",
     "dist",
-    "docs",
-    "src"
+    "docs"
   ],
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "scripts": {
     "build": "npm run clean && tsc -p tsconfig.json",
@@ -38,7 +37,7 @@
     "currency-codes",
     "iso-4217"
   ],
-  "author": "Aaron Leman",
+  "author": "VIVO",
   "license": "Apache-2.0",
   "peerDependencies": {
     "@dianemo/core": "^2.0.0"

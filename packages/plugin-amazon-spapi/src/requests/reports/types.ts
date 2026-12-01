@@ -1,4 +1,7 @@
-import { AmazonMarketplaceId, AwsRegion } from "../../utils/amazonSpapiData.js";
+import type {
+  AmazonMarketplaceId,
+  AwsRegion,
+} from "../../utils/amazonSpapiData.js";
 
 enum ProcessingStatus {
   IN_QUEUE = "IN_QUEUE",

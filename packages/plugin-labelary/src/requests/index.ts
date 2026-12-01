@@ -1,5 +1,5 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import { LabelaryData } from "./types.js";
+import type { LabelaryData } from "./types.js";
 
 export const convertZPL = async (
   clientName: string,

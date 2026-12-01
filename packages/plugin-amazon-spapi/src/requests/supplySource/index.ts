@@ -1,7 +1,7 @@
-import { AwsRegion } from "../../utils/amazonSpapiData.js";
+import type { AwsRegion } from "../../utils/amazonSpapiData.js";
 import handleSpapiRequest from "../handleSpapiRequest.js";
-import { QueryData } from "../types.js";
-import {
+import type { QueryData } from "../types.js";
+import type {
   BaseSupplySource,
   GetSupplySourcesResponse,
   SupplySource,

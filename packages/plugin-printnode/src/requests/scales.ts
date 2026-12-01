@@ -1,5 +1,5 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import { GetScalesResponse } from "./types.js";
+import type { GetScalesResponse } from "./types.js";
 
 export const getComputerScalesById = async (
   clientName: string,

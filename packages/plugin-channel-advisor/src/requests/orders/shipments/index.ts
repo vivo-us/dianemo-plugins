@@ -1,5 +1,5 @@
 import handleCaRequest from "../../handleCaRequest.js";
-import { ShipOrderRequest } from "./types.js";
+import type { ShipOrderRequest } from "./types.js";
 
 export const markOrderPendingShipment = async (
   clientName: string,

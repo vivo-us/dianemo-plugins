@@ -1,6 +1,6 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 import { randomUUID } from "node:crypto";
-import {
+import type {
   UpsDeliveryInterceptChargesRequestV2,
   UpsDeliveryInterceptChargesResponseV2,
   UpsDeliveryInterceptEligibilityOptionsResponseV2,

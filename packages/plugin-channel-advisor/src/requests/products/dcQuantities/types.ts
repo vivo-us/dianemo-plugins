@@ -1,4 +1,4 @@
-import { CAPagingQueryOptions } from "../../types.js";
+import type { CAPagingQueryOptions } from "../../types.js";
 
 export type QuantiyUpdateType =
   | "Absolute"

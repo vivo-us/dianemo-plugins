@@ -1,5 +1,5 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import { GoogleOAuthResponse } from "./types.js";
+import type { GoogleOAuthResponse } from "./types.js";
 
 export interface ExchangeAuthCodeForRefreshTokenParams {
   code: string;

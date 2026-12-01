@@ -1,6 +1,6 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import { ExtensivListOptions } from "../types.js";
-import {
+import type { ExtensivListOptions } from "../types.js";
+import type {
   OrderList,
   Order,
   NewOrderData,

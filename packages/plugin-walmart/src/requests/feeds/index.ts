@@ -1,6 +1,6 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import FormData from "form-data";
-import {
+import type FormData from "form-data";
+import type {
   GetFeedStatusParams,
   WalmartFeedResponse,
   WalmartFeedStatusResponse,

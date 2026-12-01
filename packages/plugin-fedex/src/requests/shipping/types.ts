@@ -1,5 +1,4 @@
-import { FedExPackageType, FedExResponse, FedExServiceType } from "../types.js";
-import {
+import type {
   FedExShipAdditionalMeasures,
   FedExShipAlert3P,
   FedExShipBrokerDetail,
@@ -42,6 +41,11 @@ import {
   FedExShipVersion,
   FedExShipWeight,
 } from "../purchaser/types.js";
+import type {
+  FedExPackageType,
+  FedExResponse,
+  FedExServiceType,
+} from "../types.js";
 
 // Wire types mirror the FedEx Developer Portal OpenAPI spec "Ship API" v1.0.0
 // (downloaded 2026-11-12). Shapes shared with create-shipment are imported from

@@ -1,8 +1,10 @@
+import RequestHandler, { buildClientName, memoryBackend } from "@dianemo/core";
 import { afterEach, describe, expect, expectTypeOf, it, vi } from "vitest";
 import type { CellData, Spreadsheet } from "../src/index.js";
 import { resetBinding } from "@dianemo/plugin-kit/testing";
 import { registerGoogleTemplate } from "../src/client.js";
 import { TEST_KEY } from "../../../test/fixtures/key.js";
+import type { RequestError } from "@dianemo/core";
 import type { Server } from "node:http";
 import google from "../src/index.js";
 import { AxiosError } from "axios";
@@ -11,11 +13,6 @@ import {
   startServer,
   serviceAccountCreds,
 } from "./support/serviceAccountServer.js";
-import RequestHandler, {
-  buildClientName,
-  memoryBackend,
-  RequestError,
-} from "@dianemo/core";
 
 const CLIENT = "google:_:main";
 

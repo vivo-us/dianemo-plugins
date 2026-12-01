@@ -1,7 +1,7 @@
 import handleGraphQLRequest from "../handleGraphQLRequest.js";
 import gqlString from "../utils/gqlString.js";
 import { RequestError } from "@dianemo/core";
-import {
+import type {
   WayfairPurchaseOrdersData,
   WayfairPurchaseOrdersResponse,
 } from "./types.js";

@@ -1,5 +1,5 @@
+import type { GoogleProfileResponse } from "./types.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import { GoogleProfileResponse } from "./types.js";
 import { googleSubClient } from "./utils.js";
 
 /**

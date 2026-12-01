@@ -1,4 +1,4 @@
-import { GetManyResponse, Metafield, MultiRecord } from "../types.js";
+import type { GetManyResponse, Metafield, MultiRecord } from "../types.js";
 
 export interface GetCompaniesResponse {
   companies: GetManyResponse<Company>;

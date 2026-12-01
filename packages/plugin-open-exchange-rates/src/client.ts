@@ -1,5 +1,9 @@
-import { CreateClientData, TokenCredentials } from "@dianemo/core/client/types";
-import RequestHandler, { buildClientName } from "@dianemo/core";
+import type RequestHandler from "@dianemo/core";
+import { buildClientName } from "@dianemo/core";
+import type {
+  CreateClientData,
+  TokenCredentials,
+} from "@dianemo/core/client/types";
 
 declare module "@dianemo/core" {
   interface ClientTemplates {

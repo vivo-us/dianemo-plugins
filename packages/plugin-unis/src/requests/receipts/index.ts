@@ -1,10 +1,13 @@
-import { SearchUnisReceiptsDataResponse, UnisReceiptItem } from "./types.js";
+import type { UnisSearchCreatedData } from "../types.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import { UnisSearchCreatedData } from "../types.js";
-import {
+import type {
   UnisSearchUpdatedData,
   UnisSearchUpdatedDataResponse,
 } from "../types.js";
+import type {
+  SearchUnisReceiptsDataResponse,
+  UnisReceiptItem,
+} from "./types.js";
 
 export const getReceiptsItems = async (
   clientName: string,

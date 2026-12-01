@@ -1,5 +1,6 @@
-import RequestHandler, { buildClientName } from "@dianemo/core";
-import {
+import type RequestHandler from "@dianemo/core";
+import { buildClientName } from "@dianemo/core";
+import type {
   CreateClientData,
   DeclaredRateLimit,
   OAuth2Credentials,

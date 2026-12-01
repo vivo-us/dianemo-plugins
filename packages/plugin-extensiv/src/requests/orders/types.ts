@@ -1,4 +1,4 @@
-import { ExtensivAddress } from "../types.js";
+import type { ExtensivAddress } from "../types.js";
 
 export type OrderItemDetailOptions =
   "None" | "SavedElements" | "Allocations" | "All" | "AllocationsWithDetail";

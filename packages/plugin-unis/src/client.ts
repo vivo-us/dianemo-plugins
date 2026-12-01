@@ -1,6 +1,10 @@
-import { BasicCredentials, CreateClientData } from "@dianemo/core/client/types";
-import RequestHandler, { buildClientName } from "@dianemo/core";
-import { RequestConfig } from "@dianemo/core/request/types";
+import type { RequestConfig } from "@dianemo/core/request/types";
+import type RequestHandler from "@dianemo/core";
+import { buildClientName } from "@dianemo/core";
+import type {
+  BasicCredentials,
+  CreateClientData,
+} from "@dianemo/core/client/types";
 
 interface UnisCredentials extends BasicCredentials {
   companyId: string;

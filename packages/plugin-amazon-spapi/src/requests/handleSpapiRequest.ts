@@ -1,6 +1,7 @@
-import { AwsRegion, spapiEndpoints } from "../utils/amazonSpapiData.js";
 import { PII_SEGMENT, sellingPartnerIdOf } from "./clientName.js";
-import { QueryData, SPAPIRequestData } from "./types.js";
+import type { QueryData, SPAPIRequestData } from "./types.js";
+import type { AwsRegion } from "../utils/amazonSpapiData.js";
+import { spapiEndpoints } from "../utils/amazonSpapiData.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 import { RequestError } from "@dianemo/core";
 import URL from "node:url";

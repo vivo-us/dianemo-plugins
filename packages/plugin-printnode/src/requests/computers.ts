@@ -1,4 +1,4 @@
-import { GetComputersResponse, RemoveComputersResponse } from "./types.js";
+import type { GetComputersResponse, RemoveComputersResponse } from "./types.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 
 export const getComputersById = async (

@@ -1,6 +1,6 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 import { googleSubClient } from "./utils.js";
-import {
+import type {
   GoogleAddressValidationRequest,
   GoogleValidationResponse,
 } from "./types.js";

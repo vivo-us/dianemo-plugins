@@ -1,10 +1,10 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 import { RequestError } from "@dianemo/core";
-import {
+import type {
   GetUnisOrdersData,
   GetUnisOrdersDataResponse,
 } from "../outboundOrders/types.js";
-import {
+import type {
   CancelUnisInboundOrderData,
   CreateUnisInboundOrderResponse,
   InboundOrderHeadLevel,

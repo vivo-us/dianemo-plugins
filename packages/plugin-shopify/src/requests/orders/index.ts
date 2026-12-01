@@ -1,4 +1,4 @@
-import { GetManyBasicOptions, ShopifyRecordTypes } from "../types.js";
+import type { GetManyBasicOptions, ShopifyRecordTypes } from "../types.js";
 import shopifyIdFormatter from "../utils/shopifyIdFormatter.js";
 import handleGraphQLRequest from "../handleGraphQLRequest.js";
 import shopify from "../index.js";
@@ -7,7 +7,7 @@ import {
   buildListArguments,
   listPageSize,
 } from "../utils/listArguments.js";
-import {
+import type {
   ShopifyMetafieldCreateAndUpdateData,
   ShopifyMetafieldCreateDefinition,
   ShopifyMetafieldType,
@@ -18,7 +18,7 @@ import {
   OBJECT_COST,
   connectionCost,
 } from "../utils/queryCost.js";
-import {
+import type {
   GetManyOrdersResponse,
   GetOneOrderResponse,
   ShopifyOrderGetRisksResponse,

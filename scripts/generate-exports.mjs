@@ -5,7 +5,7 @@
  * Enumerated rather than wildcarded, because no single wildcard can serve both
  * a flat `requests/types.ts` and a `requests/shipping/index.ts` — see
  * docs/package-exports.md. Enumeration is exact but goes stale silently when a
- * file is added, which is what `--check` is for; `verify:pack` runs it.
+ * file is added, which is what `--check` is for; `pack:check` runs it.
  *
  *   node scripts/generate-exports.mjs           # rewrite every exports map
  *   node scripts/generate-exports.mjs --check    # fail if any is stale

@@ -1,4 +1,4 @@
-import { OAuthResponse } from "@dianemo/core/client/types";
+import type { OAuthResponse } from "@dianemo/core/client/types";
 
 export interface GoogleAddressValidationRequest {
   address: {

@@ -1,4 +1,4 @@
-import { CurrencyCodes } from "@dianemo/plugin-kit";
+import type { CurrencyCodes } from "@dianemo/plugin-kit";
 
 type EbayOrderFulfillmentStatus = "NOT_STARTED" | "IN_PROGRESS" | "FULFILLED";
 

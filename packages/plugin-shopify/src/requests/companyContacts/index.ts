@@ -1,6 +1,6 @@
 import { OBJECT_COST, connectionCost } from "../utils/queryCost.js";
+import type { ShopifyCompanyContactResponse } from "./types.js";
 import handleGraphQLRequest from "../handleGraphQLRequest.js";
-import { ShopifyCompanyContactResponse } from "./types.js";
 import { RequestError } from "@dianemo/core";
 
 const LOCATION_PAGE_SIZE = 10;

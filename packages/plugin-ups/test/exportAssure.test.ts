@@ -1,4 +1,4 @@
-import { UpsExportAssureRequest } from "../src/requests/exportAssure/types.js";
+import type { UpsExportAssureRequest } from "../src/requests/exportAssure/types.js";
 import { submitExportAssure } from "../src/requests/exportAssure/index.js";
 import RequestHandler, { memoryBackend } from "@dianemo/core";
 import { afterEach, describe, expect, it, vi } from "vitest";

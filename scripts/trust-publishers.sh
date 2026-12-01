@@ -41,7 +41,7 @@ for arg in "$@"; do
 done
 if [ ${#packages[@]} -eq 0 ]; then
   while read -r name _; do packages+=("$name"); done \
-    < <(node scripts/release-versions.mjs)
+    < <(node scripts/release-versions.ts)
 fi
 
 if ! $NPM whoami >/dev/null 2>&1; then

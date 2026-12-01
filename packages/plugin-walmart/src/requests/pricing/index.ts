@@ -1,6 +1,6 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 import { submitFeed } from "../feeds/index.js";
-import {
+import type {
   UpdatePriceData,
   UpdatePriceResponse,
   WalmartPriceFeed,

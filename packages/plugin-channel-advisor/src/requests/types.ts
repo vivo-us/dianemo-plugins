@@ -1,4 +1,4 @@
-import { DateTime } from "luxon";
+import type { DateTime } from "luxon";
 
 export type CAFilterOperator = "eq" | "ne" | "gt" | "ge" | "lt" | "le";
 

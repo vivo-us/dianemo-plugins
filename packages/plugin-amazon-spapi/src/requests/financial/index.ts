@@ -1,5 +1,5 @@
-import { GetFinancialEventsByOrderResponse } from "./types.js";
-import { AwsRegion } from "../../utils/amazonSpapiData.js";
+import type { GetFinancialEventsByOrderResponse } from "./types.js";
+import type { AwsRegion } from "../../utils/amazonSpapiData.js";
 import handleSpapiRequest from "../handleSpapiRequest.js";
 
 export const getFinancialEventsByOrder = async (

@@ -1,15 +1,16 @@
 import { acquireLock, releaseLock, LOCK_TTL_MS } from "@dianemo/plugin-kit";
+import type { UspsPaymentAccountType } from "./requests/payments/types.js";
 import { USPS_PAYMENT_AUTHORIZE_REQUEST_NAME } from "./requests/utils.js";
-import { UspsPaymentAccountType } from "./requests/payments/types.js";
 import type { UspsPaymentRole } from "./requests/payments/types.js";
 import { authorizePayment } from "./requests/payments/index.js";
-import RequestHandler, { buildClientName } from "@dianemo/core";
+import type RequestHandler from "@dianemo/core";
+import { buildClientName } from "@dianemo/core";
 import { createHash } from "node:crypto";
 import {
   getCachedPaymentToken,
   setCachedPaymentToken,
 } from "./utils/uspsPaymentTokenCache.js";
-import {
+import type {
   CreateClientData,
   OAuth2Credentials,
 } from "@dianemo/core/client/types";

@@ -1,6 +1,9 @@
-import { GetInboundPlanResponse, GetInboundPlansResponse } from "./types.js";
-import { AwsRegion } from "../../../../utils/amazonSpapiData.js";
+import type { AwsRegion } from "../../../../utils/amazonSpapiData.js";
 import handleSpapiRequest from "../../../handleSpapiRequest.js";
+import type {
+  GetInboundPlanResponse,
+  GetInboundPlansResponse,
+} from "./types.js";
 
 export const getInboundPlans = async (
   clientName: string,

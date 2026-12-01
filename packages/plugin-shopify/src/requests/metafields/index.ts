@@ -1,14 +1,14 @@
 import shopifyIdFormatter from "../utils/shopifyIdFormatter.js";
 import { graphQLTypeName } from "../utils/graphQLTypeName.js";
 import handleGraphQLRequest from "../handleGraphQLRequest.js";
-import { ShopifyRecordTypes } from "../types.js";
+import type { ShopifyRecordTypes } from "../types.js";
 import { RequestError } from "@dianemo/core";
 import {
   MUTATION_COST,
   OBJECT_COST,
   connectionCost,
 } from "../utils/queryCost.js";
-import {
+import type {
   GetMetafieldsResponse,
   ShopifyMetafieldCreateAndUpdateData,
   ShopifyMetafieldCreateDefinition,

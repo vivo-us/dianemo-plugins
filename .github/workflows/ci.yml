@@ -4,7 +4,7 @@ on:
   push:
     branches: [master]
   pull_request:
-  # create-release-pr.yml starts this on the release branch, whose push — made
+  # create-version-pr.yml starts this on the release branch, whose push — made
   # with the built-in token — starts no workflows of its own.
   workflow_dispatch:
 
@@ -15,29 +15,43 @@ jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
-          node-version: 22
+          persist-credentials: false
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version-file: .nvmrc
           cache: npm
 
-      - name: Install
+      - name: Install dependencies
         run: npm ci
 
-      # Build first: every plugin imports @dianemo/plugin-kit, whose `types`
-      # field points into its dist, so `check` cannot resolve it on a fresh
-      # checkout until the kit has been built.
+      - name: Check formatting
+        run: npm run format:check
+
+      - name: Check import order
+        run: npm run sort-imports:check
+
+      - name: Lint
+        run: npm run lint
+
+      # Nx builds @dianemo/plugin-kit first: every plugin resolves its types
+      # through the kit's dist, which a fresh checkout does not have.
+      - name: Type check
+        run: npm run check
+
+      - name: Check dependency licenses
+        run: npm run license:check
+
       - name: Build
         run: npm run build
 
-      - name: Verify
-        run: |
-          npm run sort-imports:check
-          npm run format
-          npm run lint
-          npm run check
-          npm test
+      - name: Unit tests
+        run: npm run test:unit
+
+      - name: Type tests
+        run: npm run test:types
 
   # The suite above loads each plugin from packages/<name>/src, which never
   # consults package.json — so the exports map, the files list and the emitted
@@ -46,22 +60,23 @@ jobs:
   package:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
-          node-version: 22
+          persist-credentials: false
+
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
+        with:
+          node-version-file: .nvmrc
           cache: npm
 
-      - name: Install
+      - name: Install dependencies
         run: npm ci
 
       - name: Build
         run: npm run build
 
-      - name: Verify packed packages
-        run: npm run verify:pack
+      - name: Check package contents, exports and dependencies
+        run: npm run pack:check
 
-      # Setup examples are documentation that claims to compile, so it has to.
-      - name: Verify README examples
-        run: npm run verify:readme
+      - name: Check README examples
+        run: npm run readme:check

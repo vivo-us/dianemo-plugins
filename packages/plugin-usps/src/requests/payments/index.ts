@@ -3,7 +3,7 @@ import {
   USPS_PAYMENT_AUTHORIZE_REQUEST_NAME,
   uspsSubClient,
 } from "../utils.js";
-import {
+import type {
   UspsAuthorizePaymentRequest,
   UspsAuthorizePaymentResponse,
   UspsPaymentAccount,

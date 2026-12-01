@@ -1,4 +1,4 @@
-import { FedExPackageType, FedExResponse } from "../types.js";
+import type { FedExPackageType, FedExResponse } from "../types.js";
 
 /** The pickup specs accept only these two operating companies. */
 export type FedExPickupCarrierCode = "FDXE" | "FDXG";

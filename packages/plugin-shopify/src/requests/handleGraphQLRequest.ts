@@ -1,6 +1,6 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
+import type { GraphQLResponse } from "./types.js";
 import { RequestError } from "@dianemo/core";
-import { GraphQLResponse } from "./types.js";
 
 /**
  * Callers pass the account name from `buildClientName("shopify", creds)`, which

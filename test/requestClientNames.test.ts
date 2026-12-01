@@ -1,3 +1,4 @@
+/* eslint-disable @typescript-eslint/no-explicit-any -- each case drives a different plugin's request namespace, and the handler's client map is private, so neither has a type to name here */
 import RequestHandler, { buildClientName, memoryBackend } from "@dianemo/core";
 import { resetBinding } from "@dianemo/plugin-kit/testing";
 import type { RequestHandlerPlugin } from "@dianemo/core";

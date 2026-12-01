@@ -1,7 +1,7 @@
 import { neweggSubClient, neweggSucceeded } from "../utils.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 import { RequestError } from "@dianemo/core";
-import {
+import type {
   NeweggFeedResponse,
   NeweggGetFeedStatusData,
   NeweggSubmitFeedResponse,

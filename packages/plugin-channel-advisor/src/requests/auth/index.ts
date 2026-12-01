@@ -1,8 +1,8 @@
-import { OAuthGrantTypeResponse } from "@dianemo/core/client/types";
+import type { OAuthGrantTypeResponse } from "@dianemo/core/client/types";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 import { grantIdOf } from "../clientName.js";
 import { RequestError } from "@dianemo/core";
-import { Identity } from "./types.js";
+import type { Identity } from "./types.js";
 
 export interface GetGrantTokenParams {
   code: string;

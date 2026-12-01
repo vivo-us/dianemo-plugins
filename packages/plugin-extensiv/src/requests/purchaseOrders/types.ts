@@ -1,4 +1,8 @@
-import { ExtensivAddress, ExtensivItemId, ExtensivNamedId } from "../types.js";
+import type {
+  ExtensivAddress,
+  ExtensivItemId,
+  ExtensivNamedId,
+} from "../types.js";
 
 interface BasePurchaseOrderData {
   IssueDate?: string;

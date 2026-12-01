@@ -1,7 +1,8 @@
 import { serviceAccountRefreshConfig } from "./serviceAccount.js";
-import RequestHandler, { buildClientName } from "@dianemo/core";
+import type RequestHandler from "@dianemo/core";
+import { buildClientName } from "@dianemo/core";
 import { createPrivateKey } from "node:crypto";
-import {
+import type {
   AuthDataOAuth2,
   BaseCredentialsData,
   CreateClientData,

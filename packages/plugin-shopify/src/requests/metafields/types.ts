@@ -1,4 +1,4 @@
-import { MultiRecord, ShopifyRecordTypes } from "../types.js";
+import type { MultiRecord, ShopifyRecordTypes } from "../types.js";
 
 /**
  * Value types for complex metafields as `jsonValue` returns them, which is what

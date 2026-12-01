@@ -1,4 +1,4 @@
-import { GetItemsParams, ItemsResponse } from "./types.js";
+import type { GetItemsParams, ItemsResponse } from "./types.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 
 export const getItems = async (clientName: string, params: GetItemsParams) => {

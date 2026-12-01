@@ -1,6 +1,7 @@
 import { FEDEX_DOCUMENTS_CLIENT } from "./requests/tradeDocuments/utils.js";
-import RequestHandler, { buildClientName } from "@dianemo/core";
-import {
+import type RequestHandler from "@dianemo/core";
+import { buildClientName } from "@dianemo/core";
+import type {
   CreateClientData,
   OAuth2Credentials,
 } from "@dianemo/core/client/types";

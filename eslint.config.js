@@ -2,13 +2,21 @@ import js from "@eslint/js";
 import tseslint from "typescript-eslint";
 
 export default tseslint.config(
-  { ignores: ["**/dist/**", "**/node_modules/**", "coverage/**"] },
+  {
+    ignores: [
+      "**/dist/",
+      "**/node_modules/",
+      "**/coverage/",
+      ".nx/",
+      ".readme-examples/",
+      "vendor-specs/",
+    ],
+  },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
     languageOptions: {
       parserOptions: {
-        projectService: true,
         tsconfigRootDir: import.meta.dirname,
       },
     },
@@ -16,6 +24,10 @@ export default tseslint.config(
       "@typescript-eslint/no-unused-vars": [
         "error",
         { argsIgnorePattern: "^_", varsIgnorePattern: "^_" },
+      ],
+      "@typescript-eslint/consistent-type-imports": [
+        "error",
+        { prefer: "type-imports", fixStyle: "separate-type-imports" },
       ],
       // Vendor request/response types routinely name a shape without widening
       // it — `interface ListOrdersRequest extends PagingOptions {}`. The name
@@ -26,5 +38,10 @@ export default tseslint.config(
         { allowInterfaces: "with-single-extends" },
       ],
     },
+  },
+  {
+    // TypeScript resolves globals in .ts files; plain .mjs scripts need them declared.
+    files: ["**/*.mjs"],
+    languageOptions: { globals: { console: "readonly", process: "readonly" } },
   }
 );

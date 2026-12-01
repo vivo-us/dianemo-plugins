@@ -1,5 +1,5 @@
 import { graphQLTypeName } from "./graphQLTypeName.js";
-import { ShopifyRecordTypes } from "../types.js";
+import type { ShopifyRecordTypes } from "../types.js";
 
 const shopifyIdFormatter = (id: string | number, type: ShopifyRecordTypes) => {
   if (typeof id === "number" || !id.toString().startsWith("gid://shopify/")) {

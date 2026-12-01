@@ -1,7 +1,7 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import { MainfreightRegion } from "../types.js";
+import type { MainfreightRegion } from "../types.js";
 import { resolveRegion } from "../utils.js";
-import {
+import type {
   MainfreightGetInventoryData,
   MainfreightGetInventoryResponse,
 } from "./types.js";

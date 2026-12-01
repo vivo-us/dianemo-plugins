@@ -1,21 +1,18 @@
-import RequestHandler, { buildClientName, RequestError } from "@dianemo/core";
+import type { AwsRegion, SPAPIEndpointName } from "./utils/amazonSpapiData.js";
 import { accountClientNameOf, PII_SEGMENT } from "./requests/clientName.js";
-import { RestrictedResource } from "./requests/auth/types.js";
-import { RequestConfig } from "@dianemo/core/request/types";
+import { spapiRegions, spapiEndpoints } from "./utils/amazonSpapiData.js";
+import type { RestrictedResource } from "./requests/auth/types.js";
+import type { RequestConfig } from "@dianemo/core/request/types";
+import { buildClientName, RequestError } from "@dianemo/core";
+import type RequestHandler from "@dianemo/core";
 import { getRdt } from "./requests/index.js";
+import type { Method } from "axios";
 import { DateTime } from "luxon";
-import { Method } from "axios";
-import {
+import type {
   CreateClientData,
   OAuth2Credentials,
   RateLimitChange,
 } from "@dianemo/core/client/types";
-import {
-  spapiRegions,
-  AwsRegion,
-  SPAPIEndpointName,
-  spapiEndpoints,
-} from "./utils/amazonSpapiData.js";
 
 /**
  * SP-API credentials, plus an optional User-Agent.

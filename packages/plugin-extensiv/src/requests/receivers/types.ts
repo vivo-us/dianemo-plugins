@@ -1,4 +1,4 @@
-import {
+import type {
   ExtensivWeightedDimensions,
   ExtensivItemId,
   ExtensivNamedId,

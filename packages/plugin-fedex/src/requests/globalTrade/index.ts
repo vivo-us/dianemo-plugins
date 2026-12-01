@@ -1,5 +1,8 @@
-import { FedExGlobalTradeRequest, FedExGlobalTradeResponse } from "./types.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
+import type {
+  FedExGlobalTradeRequest,
+  FedExGlobalTradeResponse,
+} from "./types.js";
 
 export const retrieveRegulatoryDetails = async (
   clientName: string,

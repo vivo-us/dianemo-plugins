@@ -1,4 +1,4 @@
-name: Create Release PR
+name: Create Version PR
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
 # One at a time, and never cancelled part-way: a run force-pushes the release
 # branch, and a later run rebuilds it from the newer master.
 concurrency:
-  group: create-release-pr
+  group: create-version-pr
   cancel-in-progress: false
 
 permissions:
@@ -52,7 +52,7 @@ jobs:
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         if: steps.plans.outputs.found == 'true'
         with:
-          node-version: 22
+          node-version-file: .nvmrc
           cache: npm
 
       # `nx release` needs no install scripts, and skipping them keeps
@@ -85,14 +85,15 @@ jobs:
             exit 0
           fi
 
-          # Any number of the 22 packages can release at once, so past three
-          # the title counts them and the PR body carries the list.
-          node scripts/release-versions.mjs --changed-since origin/master > "$RUNNER_TEMP/released.txt"
+          # Any number of the 22 packages can release at once, and labels.yml
+          # caps a title at 72 characters, so past one package the title
+          # counts them and the PR body carries the list.
+          node scripts/release-versions.ts --changed-since origin/master > "$RUNNER_TEMP/released.txt"
           count=$(wc -l < "$RUNNER_TEMP/released.txt" | tr -d ' ')
-          if [ "$count" -le 3 ]; then
-            title="Chore: Release $(paste -sd '|' "$RUNNER_TEMP/released.txt" | sed 's/|/ And /g')"
+          if [ "$count" -eq 1 ]; then
+            title="chore(release): release $(cat "$RUNNER_TEMP/released.txt")"
           else
-            title="Chore: Release $count Packages"
+            title="chore(release): release $count packages"
           fi
           echo "title=$title" >> "$GITHUB_OUTPUT"
 
@@ -113,13 +114,21 @@ jobs:
           {
             echo "## Description"
             echo
-            echo "Applies the version plans pending on \`master\`: bumps each released package, writes its \`CHANGELOG.md\`, deletes the plans and syncs the lockfile. Opened by \`create-release-pr.yml\`, which rebuilds this branch whenever \`master\` gains a plan, so do not push to it by hand."
+            echo "Applies the version plans pending on \`master\`: bumps each released package, writes its \`CHANGELOG.md\`, deletes the plans and syncs the lockfile. Opened by \`create-version-pr.yml\`, which rebuilds this branch whenever \`master\` gains a plan, so do not push to it by hand."
             echo
-            echo "## Packages Touched"
+            echo "## Changes Made"
             echo
             while read -r name version; do
               echo "- \`$name\` — \`$version\`"
             done < "$RUNNER_TEMP/released.txt"
+            echo
+            echo "## Version Plan"
+            echo
+            echo "- [x] Not needed: this PR applies the pending plans and deletes them."
+            echo
+            echo "## Testing"
+            echo
+            echo "CI runs on this branch, started by \`create-version-pr.yml\`."
             echo
             echo "## Additional Notes"
             echo

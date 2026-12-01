@@ -1,5 +1,5 @@
 import handleGraphQLRequest from "../handleGraphQLRequest.js";
-import { GetManyBasicOptions } from "../types.js";
+import type { GetManyBasicOptions } from "../types.js";
 import {
   basicListArgumentTypes,
   buildListArguments,
@@ -10,7 +10,7 @@ import {
   OBJECT_COST,
   connectionCost,
 } from "../utils/queryCost.js";
-import {
+import type {
   GetManyInventoryItemsResponse,
   ShopifySetQuantitiesInput,
   ShopifySetQuantitiesResponse,

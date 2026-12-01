@@ -1,4 +1,4 @@
-import { FedExTradeDocumentBytes } from "./types.js";
+import type { FedExTradeDocumentBytes } from "./types.js";
 
 interface MultipartFile {
   field: string;

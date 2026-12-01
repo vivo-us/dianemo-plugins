@@ -6,7 +6,7 @@ import {
   OBJECT_COST,
   connectionCost,
 } from "../utils/queryCost.js";
-import {
+import type {
   ShopifySetPricingResponse,
   ShopifySetPricingVariables,
 } from "./types.js";

@@ -1,7 +1,7 @@
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import { TrackServiceResponse } from "./types.js";
+import type { TrackServiceResponse } from "./types.js";
 import { resolveRegion } from "../utils.js";
-import {
+import type {
   MainfreightReferenceType,
   MainfreightRegion,
   MainfreightServiceType,

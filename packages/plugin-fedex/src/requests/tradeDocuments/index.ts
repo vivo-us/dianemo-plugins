@@ -1,7 +1,7 @@
 import { fedexSubClient, FEDEX_DOCUMENTS_CLIENT } from "./utils.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 import { buildMultipartForm } from "./multipart.js";
-import {
+import type {
   FedExUploadEncodedImageRequest,
   FedExUploadEncodedImageResponse,
   FedExUploadEtdDocumentRequest,

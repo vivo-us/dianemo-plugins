@@ -1,4 +1,4 @@
-import { UpsGuaranteedQuoteRequest } from "../src/requests/guaranteedQuote/types.js";
+import type { UpsGuaranteedQuoteRequest } from "../src/requests/guaranteedQuote/types.js";
 import { createGuaranteedQuote } from "../src/requests/guaranteedQuote/index.js";
 import RequestHandler, { memoryBackend } from "@dianemo/core";
 import { afterEach, describe, expect, it, vi } from "vitest";

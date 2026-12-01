@@ -1,6 +1,6 @@
 import handleSpapiRequest from "../handleSpapiRequest.js";
-import { QueryData } from "../types.js";
-import {
+import type { QueryData } from "../types.js";
+import type {
   CancelReportData,
   CancelReportScheduleData,
   CreateReportData,

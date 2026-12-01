@@ -1,13 +1,16 @@
-import { GetManyCustomersResponse, GetOneCustomerResponse } from "./types.js";
 import { OBJECT_COST, connectionCost } from "../utils/queryCost.js";
 import handleGraphQLRequest from "../handleGraphQLRequest.js";
-import { GetManyBasicOptions } from "../types.js";
+import type { GetManyBasicOptions } from "../types.js";
 import { RequestError } from "@dianemo/core";
 import {
   basicListArgumentTypes,
   buildListArguments,
   listPageSize,
 } from "../utils/listArguments.js";
+import type {
+  GetManyCustomersResponse,
+  GetOneCustomerResponse,
+} from "./types.js";
 
 const customerFields = `{
   id

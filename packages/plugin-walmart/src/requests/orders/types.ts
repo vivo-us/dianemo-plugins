@@ -1,5 +1,5 @@
-import { WalmartBoolean, WalmartError, WalmartPrice } from "../types.js";
-import { CurrencyCodes } from "@dianemo/plugin-kit";
+import type { WalmartBoolean, WalmartError, WalmartPrice } from "../types.js";
+import type { CurrencyCodes } from "@dianemo/plugin-kit";
 
 type WalmartCarrier =
   | "UPS"

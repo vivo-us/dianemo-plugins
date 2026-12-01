@@ -1,4 +1,4 @@
-import { GetManyResponse } from "../types.js";
+import type { GetManyResponse } from "../types.js";
 
 export interface GetOneCustomerResponse {
   customer: Customer | null;

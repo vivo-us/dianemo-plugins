@@ -1,11 +1,6 @@
+import type { RateResponse, RateOptions, GetPackageRating } from "./types.js";
+import { UPSAdditionalInfoOptions, UPSRequestOption } from "./types.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
-import {
-  RateResponse,
-  RateOptions,
-  GetPackageRating,
-  UPSAdditionalInfoOptions,
-  UPSRequestOption,
-} from "./types.js";
 
 /** A dated version; a stale pin answers silently — see docs/ups-api.md#version-pins */
 const DEFAULT_RATING_VERSION = "v2409";

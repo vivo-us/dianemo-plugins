@@ -1,4 +1,4 @@
-import { WayfairGraphQLData } from "../types.js";
+import type { WayfairGraphQLData } from "../types.js";
 
 export interface WayfairPurchaseOrderProduct {
   partNumber: string;

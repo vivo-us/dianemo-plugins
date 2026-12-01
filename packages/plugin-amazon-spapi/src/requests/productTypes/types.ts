@@ -1,4 +1,4 @@
-import { AmazonMarketplaceId } from "../../utils/amazonSpapiData.js";
+import type { AmazonMarketplaceId } from "../../utils/amazonSpapiData.js";
 
 type Enforced = "ENFORCED" | "NOT_ENFORCED";
 

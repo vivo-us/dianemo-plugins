@@ -1,7 +1,7 @@
-import { AmazonGetNextPageReturnInterface } from "./types.js";
-import { AwsRegion } from "../../utils/amazonSpapiData.js";
+import type { AmazonGetNextPageReturnInterface } from "./types.js";
+import type { AwsRegion } from "../../utils/amazonSpapiData.js";
 import handleSpapiRequest from "../handleSpapiRequest.js";
-import { QueryData } from "../types.js";
+import type { QueryData } from "../types.js";
 
 export const getFbaInventory = async (
   clientName: string,

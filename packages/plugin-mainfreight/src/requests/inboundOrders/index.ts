@@ -1,8 +1,8 @@
-import { MainfreightRegion, MainfreightServiceType } from "../types.js";
+import type { MainfreightRegion, MainfreightServiceType } from "../types.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 import { trackService } from "../tracking/index.js";
 import { resolveRegion } from "../utils.js";
-import {
+import type {
   MainfreightInboundOrderResponse,
   MainfreightInboundOrderData,
 } from "./types.js";

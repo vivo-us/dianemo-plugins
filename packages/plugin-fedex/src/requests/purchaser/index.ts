@@ -1,4 +1,4 @@
-import { FedexShippingRequest, FedexShippingResponse } from "./types.js";
+import type { FedexShippingRequest, FedexShippingResponse } from "./types.js";
 import { tryHandleRequest } from "@dianemo/plugin-kit";
 
 export const makeFedexPurchaseRequest = async (
