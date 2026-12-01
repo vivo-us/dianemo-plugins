@@ -1,3 +1,17 @@
+## 2.2.0 (2026-12-01)
+
+### 🚀 Features
+
+- Requires Node 22 or later (`engines.node` was `>=20`; Node 20 reached end-of-life in April 2026). VIVO is now the copyright holder in `NOTICE` and the package `author`. The package no longer ships `src/` or source and declaration maps, so go-to-definition lands in the `.d.ts`. No change to the API. ([#22](https://github.com/vivo-us/dianemo-plugins/pull/22))
+
+### 🧱 Updated Dependencies
+
+- Updated @dianemo/plugin-kit to 2.1.0
+
+### ❤️ Thank You
+
+- Aaron Leman
+
 ## 2.1.1 (2026-11-30)
 
 ### 🩹 Fixes

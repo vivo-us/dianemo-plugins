@@ -1,6 +1,6 @@
 {
   "name": "@dianemo/plugin-stripe",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "Stripe plugin — payment intents, refunds, and webhooks",
   "type": "module",
   "main": "./dist/index.js",

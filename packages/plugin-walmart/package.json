@@ -1,6 +1,6 @@
 {
   "name": "@dianemo/plugin-walmart",
-  "version": "2.0.1",
+  "version": "2.1.0",
   "description": "Walmart Marketplace plugin — items, orders, and fulfillment",
   "type": "module",
   "main": "./dist/index.js",
